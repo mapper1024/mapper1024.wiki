@@ -1,0 +1,4 @@
+# Project Proposal: Mapping Tool
+## Benjamin Leskey
+### Purpose and Scope
+The mapping tool software is for lay users such as authors, storytellers, and role-playing gamers to create maps for their worlds or fictional environments. It is intended for use as desktop software or a web app in a desktop environment; as well as being used as an embedded component in other web apps. This project will develop a fully functional release of the software through incremental development. As part of the Honors division of this project, a group of testers will receive incremental releases to give feedback on as major milestones are developed: the software is developed for myself, them, and anyone else who may find the tool useful. After the supervised project period is over, this project may be released to the public as open source software.
