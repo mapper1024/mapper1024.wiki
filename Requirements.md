@@ -75,6 +75,15 @@ Users should have a way to easily transfer pieces or objects of their maps to ot
 * Risks: Copying objects between maps may require additional subsystems for inter-process communication or OS clipboard methods.
 * Criticality: LOW
 
+### DONE: The user should be able to discover the physical area covered by an arbitrary area on the map
+The user should be able to discover the physical area (such as in square kilometers) of an arbitrary area on the map.
+This may be used to keep track of in-world dimensions of map objects, such as how much land area a kingdom owns, or how big a lake is.
+
+* Issues: [#79](https://github.com/mapper1024/mapper1024/issues/79)
+* Inputs: User indication of an area on the rendered map.
+* Outputs: Display of the in-world area of the selected area.
+* Criticality: LOW
+
 ### DONE: The software should provide help to users
 Users need assistance with using the software beyond simple documentation. Help may be in the form of help text, interactive help, or even a tutorial.
 
@@ -173,7 +182,7 @@ To avoid creating specific images for each configuration of terrain, the map gra
 ## Interface Requirements
 
 ### User Interfaces
-The primary interface into the system that MUST exist is the map editing UI. This provides controls to edit existing maps and a display of the map in editing. An interface to export maps as image files SHOULD also exist. The primary interface MUST be supplemented with platform-specific controls (i.e. keyboard shortcuts or menu options) to create new maps, save maps, and otherwise manage multiple maps---the exact behavior depends on the platform and system the mapping tool is running on. Basic command-line options MUST be supported to load existing maps.
+The primary interface into the system that MUST exist is the map editing UI. This provides controls to edit existing maps and a display of the map in editing. An interface to export maps as image files SHOULD also exist (see [#88](https://github.com/mapper1024/mapper1024/issues/88)). The primary interface MUST be supplemented with platform-specific controls (i.e. keyboard shortcuts or menu options) to create new maps, save maps, and otherwise manage multiple maps---the exact behavior depends on the platform and system the mapping tool is running on. Basic command-line options MUST be supported to load existing maps.
 
 #### Map Editing UI
 A representation of the map SHOULD be rendered onto the screen with editing controls. The user can zoom in and out of varying levels of detail and scale. The scale the map is being rendered at SHOULD be displayed on screen. The position of the cursor SHOULD correspond to a position in the map, which SHOULD be displayed to the user.
@@ -194,6 +203,7 @@ A representation of the map SHOULD be rendered onto the screen with editing cont
   * Deleting objects from the map
 * Naming objects on the map
 * Discovering distance between points on the map
+* Calculating in-world area of an area on the rendered map
 
 ### Hardware Interfaces
 The mapping tool MUST interface with the mouse for drawing the map and selecting options, and SHOULD interface with the keyboard for faster editing. The mapping tool MUST support the "trackpad" model of mouse, for laptop users. The mapping tool may support touchscreen interfaces with gestures as a WISH-LIST feature.
@@ -254,7 +264,7 @@ The development environment assumes a UNIX-like system for development scripts (
 The sample online demo server is written in Python using [Flask](https://flask.palletsprojects.com) to serve the web files and [Pipenv](https://pypi.org/project/pipenv/) to manage dependencies. The sample online demo server is used for development purposes only, as a test of the ability of the mapping tool to be embedded in a web page and as a test of the online demo deployment of the software.
 No IDE is assumed; I have used [KDevelop](https://www.kdevelop.org/).
 
-## TODO: System Models
+## System Models
 This section includes diagrams showing relationships between major system components and the environment. It may include one or more of the following:
 
 ### Context Models
